@@ -27,39 +27,65 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
 
     #==========MÁQUINA DE ESTADOS============#
 
+    #"tolerâncias" dimensionais
     perto = 0.05 #5 centimetros
-    rotacionado = 0.02 #dois
+    rotacionado = 0.001 #dois
 
     #menor angulo entre theta e yaw_current
     Velocity = 0
     Omega = 0
+
+    #angulo ente theta e yaw_current
     erro_theta = math.atan2(math.sin(theta - yaw_current),math.cos(theta - yaw_current))
+
+    #constantes de proporcionalidade
+    proporcao_linear = 0.05
+    proporcao_angular = 0.1
+
+    #velocidades máximas para não fuder o motor
+    max_linear = 1.5
+    max_angular = 1
 
     # 1. Girando em direção a (x_targey,y_target)
     if rho > perto and abs(erro_theta) > rotacionado:
         
+        #Horário ou antihorário, eis a questão.
         if erro_theta >= 0:
-            Omega = 0.01
+            Omega = proporcao_angular * erro_theta
             Velocity = 0
         else:
-            Omega = -0.01
+            Omega = (-1)*proporcao_angular * erro_theta
             Velocity = 0
+
+        #Cuidado por motor não queimar
+        if Omega > max_angular:
+            Omega = max_angular
+
 
     # 2. Se movendo em direção a (x_target,y_target)
     elif rho > perto and abs(erro_theta) <= rotacionado:
        
-        Velocity = 0.1
+        Velocity = proporcao_linear * rho
         Omega = 0
+
+        #Cuidado por motor não queimar
+        if Velocity > max_linear:
+            Omega = max_linear
 
     # 3. Girando até chear em yaw_target
     elif rho <= perto and abs(yaw) > rotacionado:
         
+        #Horário ou antihorário, eis a questão.
         if yaw > 0:
-            Omega = 0.01
+            Omega = proporcao_angular * yaw
             Velocity = 0
         elif yaw < 0:
-            Omega = -0.01
+            Omega = proporcao_angular * yaw
             Velocity = 0
+        
+        #Cuidado por motor não queimar
+        if Omega > max_angular:
+            Omega = max_angular
 
     # 4. Chegou em seu destino
     elif rho <= perto and abs(yaw) <= rotacionado:
@@ -71,3 +97,4 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
     exibir_valores_velocidades(vel)
 
     return vel
+#FIM (pra dar 100 linhas kkkkkkk)

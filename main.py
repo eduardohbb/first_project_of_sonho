@@ -45,17 +45,16 @@ def euler_modificado(velocities: tuple, dt: float, current: dict) -> tuple:
 
 #Simulação
 ponto_incial = (1.0,1.5,1.0)
-ponto_final = (3.0,4.0,0.0)
+ponto_final = (10,10,2)
 
 velocities = second.calculate_velocity(ponto_final,ponto_incial)
 ponto_atual = list(ponto_incial)
 
-for _ in range(1000):
+for _ in range(5000):
    ponto_atual = list(euler_modificado(velocities,0.1,tuple(ponto_atual)))
    print("Velocities") #Velocidade Anterior ao Passo
    velocities = second.calculate_velocity(ponto_final,tuple(ponto_atual))
    print("Position")
    print(f"[x]: {ponto_atual[0]}m [y]: {ponto_atual[1]}m [yaw]: {ponto_atual[2]}pi")
    print("---------")
-   time.sleep(0.05)
-   
+   time.sleep(0.05)   
