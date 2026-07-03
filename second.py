@@ -27,36 +27,42 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
 
     #==========MÁQUINA DE ESTADOS============#
 
+    perto = 0.05 #5 centimetros
+    rotacionado = 0.02 #dois
+
+    #menor angulo entre theta e yaw_current
+    Velocity = 0
+    Omega = 0
+    erro_theta = math.atan2(math.sin(theta - yaw_current),math.cos(theta - yaw_current))
+
     # 1. Girando em direção a (x_targey,y_target)
-    if x != 0 and y != 0 and yaw_current != theta:
+    if rho > perto and abs(erro_theta) > rotacionado:
         
-        erro_theta = math.atan2(math.sin(theta - yaw_current),math.cos(theta - yaw_current))
-        
-        if erro_theta > 0:
-            Omega = 0.2
+        if erro_theta >= 0:
+            Omega = 0.01
             Velocity = 0
-        elif erro_theta < 0:
-            Omega = -0.2
+        else:
+            Omega = -0.01
             Velocity = 0
 
     # 2. Se movendo em direção a (x_target,y_target)
-    if x != 0 and y != 0 and yaw_current == theta:
+    elif rho > perto and abs(erro_theta) <= rotacionado:
        
         Velocity = 0.1
         Omega = 0
 
     # 3. Girando até chear em yaw_target
-    if x == 0 and y == 0 and yaw != 0:
+    elif rho <= perto and abs(yaw) > rotacionado:
         
         if yaw > 0:
-            Omega = 0.2
+            Omega = 0.01
             Velocity = 0
         elif yaw < 0:
-            Omega = -0.2
+            Omega = -0.01
             Velocity = 0
 
     # 4. Chegou em seu destino
-    if x ==0 and y == 0 and yaw == 0:
+    elif rho <= perto and abs(yaw) <= rotacionado:
         
         Velocity = 0
         Omega = 0
