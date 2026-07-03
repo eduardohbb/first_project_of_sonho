@@ -114,4 +114,7 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
     exibir_valores_velocidades(vel)
 
     return vel
+
+
+
 #FIM (pra dar 100 linhas kkkkkkk)
