@@ -47,7 +47,7 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
     max_angular = 1
     
     #velocidades máximas para não fuder o motor
-    min_linear = 0.005
+    min_linear = 0.01
     min_angular = 0.001
 
     # 1. Girando em direção a (x_targey,y_target)
@@ -117,4 +117,4 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
 
 
 
-#FIM (pra dar 100 linhas kkkkkkk)
+#FIM (pra dar 120 linhas kkkkkkk)
