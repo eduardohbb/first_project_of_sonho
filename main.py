@@ -30,8 +30,8 @@ def euler_modificado(velocities: tuple, dt: float, current: dict) -> tuple:
    return x_k1,y_k1,theta_k1
 
 #Simulação
-ponto_incial = (1.0,1.5,1.0)
-ponto_final = (10,10,2)
+ponto_incial = (0,0,0)
+ponto_final = (-1,-3,0)
 
 velocities = second.calculate_velocity(ponto_final,ponto_incial)
 ponto_atual = list(ponto_incial)

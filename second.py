@@ -17,7 +17,7 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
     #Erros do mundo real
     x = x_target - x_current
     y = y_target - y_current
-    yaw = math.atan2(math.sin(yaw_target - yaw_current),math.cos(yaw_target - yaw_current))
+    yaw = math.atan2(math.sin(yaw_target - yaw_current), math.cos(yaw_target - yaw_current))
 
     #Distancia do Robô ao Ponto desejado
     rho = math.sqrt(x**2 + y**2)
@@ -29,11 +29,11 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
 
     #"tolerâncias" dimensionais
     perto = 0.05 #5 centimetros
-    rotacionado = 0.001 #dois
+    rotacionado = 0.001 # rad (~2°)
 
     #menor angulo entre theta e yaw_current
-    Velocity = 0
-    Omega = 0
+    Velocity = 0 # m/s
+    Omega = 0 # rad/s
 
     #angulo ente theta e yaw_current
     erro_theta = math.atan2(math.sin(theta - yaw_current),math.cos(theta - yaw_current))
@@ -66,7 +66,7 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
             Omega = max_angular
 
         #Velocidade Mínima pra n enrolar
-        if Omega < min_angular:
+        if abs(Omega) < min_angular:
           Omega = min_angular
 
 
@@ -81,7 +81,7 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
             Velocity = max_linear
 
         #Velocidade Mínima pra n enrolar
-        if Velocity < min_linear:
+        if abs(Velocity) < min_linear:
           Velocity = min_linear      
 
 
@@ -101,7 +101,7 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
             Omega = max_angular
 
         #Velocidade Mínima pra n enrolar
-        if Omega < min_angular:
+        if abs(Omega) < min_angular:
           Omega = min_angular
 
     # 4. Chegou em seu destino
