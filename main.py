@@ -1,17 +1,3 @@
-
-# ISSO COM BASE NO EXERCICIO 4 DA LISTA 7 DE C++
-#┌────────────────────────────────────────────────────────┐
-#│                      SEU PROJETO                       │
-#│ Posição Atual + Posição Alvo  ───>  Calcula V e ω      │
-#└───────────────────────────┬────────────────────────────┘
-#                            │
-#                            ▼ (Comando enviado ao robô)
-#┌────────────────────────────────────────────────────────┐
-#│                 EXERCÍCIO DE ODOMETRIA                 │
-#│ V e ω medidos pelas rodas    ───>  Calcula Nova Posição│
-#└────────────────────────────────────────────────────────┘
-#
-
 import math
 import time
 import second
