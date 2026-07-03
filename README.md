@@ -1,2 +1,2 @@
-# first_project_of_sonho
-First repository of the Sonho
+# Nosso primeiro prjeto do Sonho.
+First repository of the Sonho - Igor Oura e Eduardo Henrique.

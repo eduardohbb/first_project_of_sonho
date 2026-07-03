@@ -45,6 +45,10 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
     #velocidades máximas para não fuder o motor
     max_linear = 1.5
     max_angular = 1
+    
+    #velocidades máximas para não fuder o motor
+    min_linear = 0.005
+    min_angular = 0.001
 
     # 1. Girando em direção a (x_targey,y_target)
     if rho > perto and abs(erro_theta) > rotacionado:
@@ -61,6 +65,10 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
         if Omega > max_angular:
             Omega = max_angular
 
+        #Velocidade Mínima pra n enrolar
+        if Omega < min_angular:
+          Omega = min_angular
+
 
     # 2. Se movendo em direção a (x_target,y_target)
     elif rho > perto and abs(erro_theta) <= rotacionado:
@@ -70,7 +78,12 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
 
         #Cuidado por motor não queimar
         if Velocity > max_linear:
-            Omega = max_linear
+            Velocity = max_linear
+
+        #Velocidade Mínima pra n enrolar
+        if Velocity < min_linear:
+          Velocity = min_linear      
+
 
     # 3. Girando até chear em yaw_target
     elif rho <= perto and abs(yaw) > rotacionado:
@@ -86,6 +99,10 @@ def calculate_velocity(target: tuple, current: tuple) -> tuple:
         #Cuidado por motor não queimar
         if Omega > max_angular:
             Omega = max_angular
+
+        #Velocidade Mínima pra n enrolar
+        if Omega < min_angular:
+          Omega = min_angular
 
     # 4. Chegou em seu destino
     elif rho <= perto and abs(yaw) <= rotacionado:
